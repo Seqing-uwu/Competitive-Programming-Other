@@ -1,4 +1,5 @@
 // 練習用 <map>
+// 這題用 <unordered_mao> 實際上更快
 
 #include <iostream>
 #include <map>
