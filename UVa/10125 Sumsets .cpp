@@ -24,11 +24,12 @@ int main() {
         sort(S.begin(), S.end());
 
         // 拆成 a + b = d - c，先處理 a + b
-        map<int, pair<int, int>> sum_ab; // key = sum of a b; value = {idx1, idx2}
+        // 用 vector 避免被覆蓋
+        map<int, vector<pair<int, int>>> sum_ab; // key = sum of a b; value = {idx1, idx2}
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 if (i == j) continue; // 濾掉 a = b
-                sum_ab[S[i] + S[j]] = {i, j}; // 建立 key 的同時也填入 value
+                sum_ab[S[i] + S[j]].push_back({i, j}); // 建立 key 的同時也填入 value
             }
         }
 
@@ -36,18 +37,18 @@ int main() {
         bool found = false;
         // i = d; j = c
         for (int i = n - 1; i >= 0 && !found; i--) {
-            for (int j = 0; j < n; j++) {
+            for (int j = 0; j < n && !found; j++) {
                 if (i == j) continue; // 濾掉 d = c
                 target = S[i] - S[j]; // target = d - c
 
                 auto it = sum_ab.find(target);
                 if (it != sum_ab.end()) {
-                    int a = sum_ab[target].first, b = sum_ab[target].second;
-                    // 檢查不重複
-                    if (a != i && b != i && a != j && b != j) {
-                        cout << S[i] << "\n";
-                        found = true;
-                        break;
+                    for (const auto& [a, b] : it->second) {
+                        if (a != i && b != i && a != j && b != j) {
+                            cout << S[i] << "\n";
+                            found = true;
+                            break;
+                        }
                     }
                 }
             }
