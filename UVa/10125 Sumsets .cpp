@@ -27,7 +27,7 @@ int main() {
         // 用 vector 避免被覆蓋
         map<int, vector<pair<int, int>>> sum_ab; // key = sum of a b; value = {idx1, idx2}
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+            for (int j = i + 1; j < n; j++) {
                 if (i == j) continue; // 濾掉 a = b
                 sum_ab[S[i] + S[j]].push_back({i, j}); // 建立 key 的同時也填入 value
             }
